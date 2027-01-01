@@ -134,7 +134,7 @@ function draw() {
     lo = Math.max(lo - room, sorted[0] - room); hi = Math.min(hi + room, sorted[sorted.length - 1] + room);
     const y = (v) => top + (s.flip ? (v - lo) / (hi - lo) : 1 - (v - lo) / (hi - lo)) * h;
 
-    const k = ticks(lo, hi, n ? 3 : 6);
+    const k = ticks(lo, hi, n ? 3 : 7);
     for (const v of k.out) { svg("line", { class: "grid", x1: L, x2: W - R, y1: y(v), y2: y(v) }, g); svg("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, g).textContent = v.toFixed(k.digits); }
     if (n === series.length - 1) for (const [v, label] of timeTicks(a, b, W / 90)) svg("text", { x: Math.min(x(v), W - 18), y: H - 6, "text-anchor": "middle" }, g).textContent = label;
 

@@ -57,3 +57,5 @@ svg text { fill: var(--quiet); font-size: 12px; font-variant-numeric: tabular-nu
 footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 24px; }
 #hint { margin-left: auto; }
 #period, #hint { color: var(--quiet); font-size: 14px; }
+#about { margin: 48px 0 0; color: var(--quiet); font-size: 13px; }
+#about a { color: inherit; }
