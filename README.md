@@ -35,6 +35,6 @@ const load = (file) => read(decode(require("fs").readFileSync(file)), file);
 const { depth, salinity } = waterDepth(load("example/creek.xle"), load("example/barometer.csv"));
 ```
 
-Other logger brands: open an [issue](../../issues) and attach a sample file.
+Status: beta, works with Solinst files. Other logger brands: open an [issue](../../issues) and attach a sample file.
 
 Made by [Nail Beisekenov](https://nailbeisekenov.com). [MIT license](LICENSE). Not affiliated with Solinst.
