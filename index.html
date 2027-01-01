@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water level logger: barometric compensation in the browser</title>
+<meta name="description" content="Drop Solinst Levelogger and Barologger files (XLE or CSV) and get water depth, salinity and a clean CSV. Free, nothing to install, files stay on your computer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M8 1c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z' fill='%23257de0'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Water level logger</h1>
+    <p>Solinst files in, water depth out. Your files stay on this computer.</p>
+  </header>
+
+  <label id="drop">
+    <input id="files" type="file" multiple accept=".xle,.csv,.txt">
+    <strong>Drop the logger and barometer files here</strong>
+    <span>XLE or CSV, or click to choose</span>
+  </label>
+  <p id="start"><button id="example" class="link">Try an example</button></p>
+  <ul id="errors" role="alert"></ul>
+  <ul id="chips"></ul>
+
+  <section id="result" hidden>
+    <div id="options">
+      <label>Units <select id="units"><option>m</option><option>cm</option><option>ft</option></select></label>
+      <label id="saltbox" title="Corrects the depth for the density of the water, using conductivity and temperature"><input id="salt" type="checkbox" checked> Salt water</label>
+      <label>Show <select id="kind">
+        <option value="depth">water above the sensor</option>
+        <option value="elevation">water elevation</option>
+        <option value="below">depth to water</option>
+      </select></label>
+      <span id="known" hidden>
+        <label>measured <input id="value" type="number" step="any" placeholder="0.00"></label>
+        <label>at <input id="when" type="datetime-local"></label>
+      </span>
+    </div>
+    <p id="note"></p>
+    <div id="charts"></div>
+    <footer>
+      <button id="save">Download CSV</button>
+      <span id="period"></span>
+      <button id="reset" class="link" hidden>Show all</button>
+      <span id="hint">Drag on a chart to zoom</span>
+    </footer>
+  </section>
+</main>
+<script src="logger.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
